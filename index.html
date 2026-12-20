@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addin Khairi Sihotang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal portfolio: professional first, with quiet creative touches, in the owner's Canva palette
+   IDEA   construction paperwork done beautifully: grid-paper ground, a bill of quantities of skills, projects on drawing sheets with title blocks
+   PICTURE framed portrait with title block; journey as large outlined year chapters in a side scroller
+   COLOUR light only: near-white ground, sage #6f765e, terracotta #c9633b, warm grey cards
+   TYPE   Poppins 700/800 display (outlined year numerals) + Inter text
+   LAYOUT laptop: hero text left, portrait right; phone: stacked */
+:root{color-scheme:light;
+--bg:#fafaf7;--card:#ffffff;--soft:#f1f0ea;--soft2:#e7e6dd;
+--ink:#1f2019;--mute:#62665a;--line:#e0dfd5;
+--sage:#6f765e;--sage-l:#8d957b;--sage-d:#4f5541;--acc:#c9633b;--acc-d:#a94f2c;--och:#d9a441;
+--grid:linear-gradient(#6f765e14 1px,transparent 1px),linear-gradient(90deg,#6f765e14 1px,transparent 1px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:clamp(21px,2.2vw,26px)}
+p{margin:0 0 .8em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5.5vw,80px);padding-inline:max(5vw,16px)}
+.soft{background:var(--soft)}
+.paper{background-color:var(--bg);background-image:var(--grid);background-size:28px 28px}
+.lead{color:var(--mute);max-width:62ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pill{border:1.5px solid var(--ink);border-radius:999px;padding:4px 16px;font-size:14px;font-weight:500;background:var(--card)}
+.pill.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+
+/* top bar */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:9}
+nav{position:sticky;top:0;z-index:5;background:#fafaf7ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto}
+.mark{flex:none;display:flex;align-items:center;gap:10px;margin-right:auto;padding-right:12px;text-decoration:none;font-family:Poppins,sans-serif;font-weight:600}
+.mark i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal;font-size:13px;font-weight:700}
+nav a.l{flex:none;text-decoration:none;font-size:15px;color:var(--mute);padding:8px 12px;border-radius:999px}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink);background:var(--soft)}
+nav a.l.on{background:var(--sage);color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(42px,6.4vw,80px);font-weight:800;letter-spacing:-.03em}
+.hero h1 span{color:var(--sage)}
+.hero .role{font-family:Poppins,sans-serif;font-size:clamp(18px,2vw,22px);font-weight:500;margin:16px 0 16px;color:var(--ink)}
+.hero .role mark{background:linear-gradient(transparent 58%,#d9a44166 58%);color:inherit;padding:0 2px}
+.hero p.intro{max-width:54ch;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--ink);background:var(--card);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 6px 0 var(--acc-d)}
+.btn.main:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--acc-d)}
+.btn:not(.main):hover{background:var(--ink);color:#fff}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.frame{position:relative;padding:0 0 22px 22px}
+.frame::before{content:"";position:absolute;left:0;bottom:0;width:78%;height:82%;background:var(--sage);border-radius:18px}
+.sheet{position:relative;background:var(--card);border-radius:16px;padding:12px;box-shadow:0 14px 34px #3c3f2e22}
+.sheet .ph{aspect-ratio:4/4.2;overflow:hidden;border-radius:10px}
+.sheet .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.tb{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--line);border-radius:8px;margin:10px 0 0;font-size:13.5px;line-height:1.4}
+.tb dt,.tb dd{margin:0;padding:7px 10px;border-bottom:1px solid var(--line)}
+.tb dt{color:var(--mute);border-right:1px solid var(--line)}
+.tb dt:last-of-type,.tb dd:last-of-type{border-bottom:0}
+.tag-note{position:absolute;right:24px;top:24px;background:var(--card);color:var(--sage-d);font-weight:600;font-size:13px;border-radius:999px;padding:5px 12px;box-shadow:0 4px 12px #0002;z-index:2;display:flex;align-items:center;gap:6px}
+.tag-note::before{content:"";width:8px;height:8px;border-radius:50%;background:#3f9a5a}
+
+/* about + bill of quantities */
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.boq{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.boq-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:12px 16px;border-bottom:1.5px solid var(--ink);background:var(--soft)}
+.boq-h b{font-family:Poppins,sans-serif;font-size:17px}
+.boq-h small{color:var(--mute);font-size:13px}
+.boq table{width:100%;border-collapse:collapse;font-size:14.5px}
+.boq th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:600;padding:8px 12px;border-bottom:1px solid var(--line)}
+.boq td{padding:0;border-bottom:1px solid var(--line);vertical-align:top}
+.boq td.n{width:44px;padding:10px 12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.boq td.t,.boq td.s{padding:10px 12px}
+.boq td.t{color:var(--mute);font-size:13.5px}
+.boq td.s{white-space:nowrap;text-align:right}
+.boq .item{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;cursor:pointer;font-weight:500}
+.boq .item::after{content:" →";color:var(--acc);opacity:0;transition:opacity .2s}
+.boq tr:hover .item::after,.boq .item:focus-visible::after{opacity:1}
+.boq tr:hover td{background:#c9633b0d}
+.boq .item:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.st{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px}
+.st.core{background:var(--acc);color:#fff}
+.st.acad{background:var(--soft2);color:var(--sage-d)}
+.boq tfoot td{padding:12px;font-family:Poppins,sans-serif;font-weight:600;background:var(--sage);color:#fff;border:0}
+.tools{margin-top:16px}
+.tools h3{font-size:16px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;background:var(--card)}
+.chips li:has(>button){border:0;padding:0;background:none}
+.chips button{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;background:var(--card);cursor:pointer;min-height:34px}
+.chips button:hover,.chips button:focus-visible{border-color:var(--acc);color:var(--acc-d);outline:0}
+.chips.dim button,.chips.dim li{border-style:dashed;color:var(--mute)}
+.note{font-size:13.5px;color:var(--mute);margin:10px 0 6px}
+
+/* journey: year chapters */
+.chap-wrap{position:relative;margin-top:24px}
+.chaps{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin}
+.chap{flex:0 0 clamp(270px,31%,360px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;display:flex;flex-direction:column}
+.chap .yr{font-family:Poppins,sans-serif;font-weight:800;font-size:clamp(48px,5vw,64px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--sage);margin-bottom:16px}
+.chap h3{font-size:19px;margin-bottom:14px}
+.chap ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.chap li{padding-left:14px;border-left:2px solid var(--soft2)}
+.chap time{display:block;font-size:13px;color:var(--mute)}
+.chap strong{display:block;font-size:15px;line-height:1.35}
+.chap small{display:block;font-size:13.5px;color:var(--mute);line-height:1.4}
+.chap.now{border:1.5px solid var(--acc);box-shadow:0 10px 28px #c9633b1f}
+.chap.now .yr{-webkit-text-stroke:0;color:var(--acc)}
+.chap.now li{border-left-color:var(--acc)}
+.chap-nav{display:flex;align-items:center;gap:10px;margin-top:6px}
+.chap-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);cursor:pointer;font-size:18px}
+.chap-nav button:hover,.chap-nav button:focus-visible{background:var(--ink);color:#fff;outline:0}
+.chap-nav button:disabled{opacity:.35;cursor:default;background:var(--card);color:var(--ink)}
+.chap-nav span{font-size:14px;color:var(--mute)}
+
+/* experience */
+.job{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:26px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0}
+.when{font-size:14.5px;color:var(--mute)}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:3px;font-family:Inter,sans-serif;letter-spacing:0}
+ul.pts{margin:12px 0 0;padding-left:20px}
+ul.pts li{margin-bottom:6px}
+.side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14.5px;align-self:start;margin:0}
+.side dt{color:var(--mute);font-size:13px}
+.side dd{margin:0 0 10px}
+.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.gal figure{background:var(--card);padding:6px 6px 8px;border-radius:8px;box-shadow:0 6px 16px #3c3f2e18;transition:transform .25s}
+.gal figure:hover{transform:translateY(-3px)}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.35}
+.zoom{cursor:zoom-in;border:0;padding:0;background:none;display:block;width:100%;border-radius:8px;overflow:hidden}
+.zoom img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .3s}
+.zoom.fit img{object-fit:contain;background:#fff}
+.zoom:hover img{transform:scale(1.04)}
+.zoom:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:40px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);cursor:pointer;font-size:14.5px;font-weight:500}
+.filters button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.filters button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#fstate{font-size:14px;color:var(--mute);margin:12px 0 0;min-height:1.6em}
+#fstate button{border:0;background:none;color:var(--acc-d);font-weight:600;cursor:pointer;padding:0 4px;text-decoration:underline}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) 280px;border:1.5px solid var(--ink);border-radius:6px;margin-top:24px;background:var(--card);box-shadow:6px 6px 0 #6f765e22;animation:pop .35s ease}
+.proj[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.proj .body{padding:clamp(18px,2.5vw,30px)}
+.proj .kind{display:inline-block;font-size:13px;color:#fff;background:var(--acc);border-radius:999px;padding:2px 12px;font-weight:600;margin-bottom:10px}
+.proj .case{color:var(--mute);margin:8px 0 14px;font-weight:500}
+.ptb{border-left:1.5px solid var(--ink);display:flex;flex-direction:column;font-size:14px;background-image:var(--grid);background-size:20px 20px}
+.ptb div{padding:10px 14px;border-bottom:1px solid var(--line);background:#ffffffd9}
+.ptb div:last-child{border-bottom:0;margin-top:auto;background:var(--sage);color:#fff;font-family:Poppins,sans-serif;font-weight:600}
+.ptb small{display:block;color:var(--mute);font-size:12.5px}
+.ptb div:last-child small{color:#e4e7da}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.kpis div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.kpis strong{display:block;font-family:Poppins,sans-serif;font-size:clamp(22px,2.4vw,28px);white-space:nowrap}
+.kpis strong.w{white-space:normal}
+.kpis span{font-size:13.5px;color:var(--mute)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:6px 0 0;padding:0;list-style:none}
+.flow li{background:var(--soft);border-radius:999px;padding:4px 12px}
+.flow li+li::before{content:"→";margin-right:8px;color:var(--acc)}
+.cmp{background:var(--soft);border-radius:14px;padding:16px 18px;margin:16px 0}
+.mtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.mtabs button{min-height:38px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--sage);background:var(--card);cursor:pointer;font-size:14px;font-weight:500;color:var(--sage-d)}
+.mtabs button.on{background:var(--sage);color:#fff}
+.mtabs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cmp h4{margin:0 0 10px;font-size:15px}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-bottom:8px}
+.track{height:24px;background:var(--card);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:#9a9f8c;border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fill.alt{background:var(--acc)}
+.row b{white-space:nowrap;font-variant-numeric:tabular-nums;min-width:7.5em;text-align:right}
+.delta{font-size:14.5px;color:var(--acc-d);font-weight:600;margin:6px 0 0}
+.others{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.others figure{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.others h4{margin:10px 4px 2px;font-size:16px}
+.others p{font-size:14px;color:var(--mute);margin:0 4px 4px}
+.award{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.9fr);gap:18px;margin-top:28px;background:var(--card);border:1.5px solid var(--ink);border-radius:16px;padding:clamp(18px,2.5vw,28px);align-items:start;box-shadow:6px 6px 0 #d9a44144}
+.award .zoom img{aspect-ratio:auto}
+
+/* teaching */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl .when{white-space:nowrap}
+.tl small{display:block;color:var(--mute)}
+.tshots{grid-template-columns:minmax(0,1fr);align-content:start;position:sticky;top:80px;align-self:start}
+.tshots figure{background:var(--card);padding:6px 6px 8px;border-radius:8px;box-shadow:0 6px 16px #3c3f2e18}
+.certs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.certs .zoom img{aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--line)}
+
+/* contact */
+.contact{background:var(--sage);color:#fff;position:relative;overflow:hidden}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:center;position:relative}
+.contact h2{color:#fff}
+.contact .pill{border-color:#fff;color:#fff;background:transparent}
+.contact .pill.on{background:var(--acc);border-color:var(--acc)}
+.contact p{color:#e8ebdf}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:22px 0 0;font-size:17px;align-items:center}
+.contact dt{color:#d5dacb;font-size:15px}
+.contact dd{margin:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.copy{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid #ffffff80;background:transparent;color:#fff;cursor:pointer;font-size:13.5px}
+.copy:hover,.copy:focus-visible{background:#fff;color:var(--ink);outline:0}
+.ph2{position:relative}
+.ph2 img{border-radius:14px;aspect-ratio:4/5;object-fit:cover;box-shadow:0 14px 34px #0003}
+{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:28px 28px}
+footer{padding:18px max(5vw,16px) 30px;font-size:13.5px;color:var(--mute)}
+#top{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;z-index:6;box-shadow:0 6px 16px #0003}
+#top.show{opacity:1;pointer-events:auto}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+#toast.show{opacity:1}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);overflow:visible}
+dialog::backdrop{background:#16170fe6}
+dialog img{max-height:78vh;width:auto;margin:auto;border-radius:8px;background:#fff}
+dialog p{color:#fff;text-align:center;margin:12px 0 0;font-size:14px}
+.lbx{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
+#lbPrev{left:12px}
+#lbNext{right:12px}
+#lbClose{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:24px;cursor:pointer}
+
+@media(max-width:900px){
+.hero .wrap,.two,.contact .wrap,.build{grid-template-columns:minmax(0,1fr)}
+.hero .frame{max-width:460px}
+.job,.proj{grid-template-columns:minmax(0,1fr)}
+.ptb{border-left:0;border-top:1.5px solid var(--ink)}
+.others{grid-template-columns:repeat(2,minmax(0,1fr))}
+.award{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.award>div:first-child{grid-column:1/-1}
+.gal{grid-template-columns:repeat(3,minmax(0,1fr))}
+.certs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tshots{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
+.contact .ph2{max-width:300px}
+}
+@media(max-width:600px){
+.mark span{display:none}
+.row{grid-template-columns:minmax(0,1fr) auto}
+.row .track{grid-column:1/-1;grid-row:2}
+.tl li{grid-template-columns:minmax(0,1fr);gap:2px}
+.others,.certs{grid-template-columns:minmax(0,1fr)}
+.gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.boq td.t{display:none}
+.boq th.t{display:none}
+}
+@media print{
+@page{size:A4;margin:12mm 10mm}
+html{scroll-behavior:auto}
+nav,#prog,#top,#toast,dialog,.btns,.filters,#fstate,.chap-nav,.mtabs,.copy,.noprint{display:none!important}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.band{padding-block:28px}
+.hero{padding-top:8px}
+.chaps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:0}
+.chap{flex:none}
+.job,.chap,.award,figure,.boq,.cmp,.kpis,.shots,.ptb div,.tl li,.side,.gal,ul.pts li,.proj .body>p{break-inside:avoid}
+.paper{background-image:none}
+#experience,#projects{break-before:page}
+.proj{break-inside:avoid;grid-template-columns:minmax(0,1fr);margin-top:18px}
+.ptb{border-left:0;border-top:1.5px solid var(--ink);flex-direction:row;flex-wrap:wrap;background-image:none}
+.ptb div{flex:1 1 22%;border-bottom:0;border-right:1px solid var(--line)}
+.ptb div:last-child{margin-top:0;border-right:0}
+.shots{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shots .zoom img{aspect-ratio:16/8}
+.proj .body{padding:16px 20px}
+.kpis{margin:10px 0}
+.cmp{margin:10px 0;padding:12px 14px}
+.tshots{grid-template-columns:repeat(2,minmax(0,1fr))}
+#teaching .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+h2,h3{break-after:avoid}
+.proj{animation:none;box-shadow:none}
+.tshots{position:static}
+.zoom img{transition:none}
+a{text-decoration:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.zoom img,.fill,.btn,.sheet,.gal figure{transition:none}.proj{animation:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav aria-label="Sections"><div class="wrap">
+<a class="mark" href="#top-anchor"><i>AKS</i><span>Addin Khairi Sihotang</span></a>
+<a class="l" href="#about">About</a><a class="l" href="#journey">Journey</a><a class="l" href="#experience">Experience</a><a class="l" href="#projects">Projects</a><a class="l" href="#teaching">Teaching</a><a class="l" href="#certificates">Certificates</a><a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero band paper" id="top-anchor">
+<div class="wrap">
+<div>
+<div class="pills"><span class="pill on">Civil Engineering</span><span class="pill">Personal Portfolio</span></div>
+<h1>Addin Khairi <span>Sihotang</span></h1>
+<p class="role">Civil Engineering graduate, interested in <mark>cost estimation and cost control</mark>.</p>
+<p class="intro">ITB Civil Engineering graduate (Construction and Infrastructure Management). Now a Construction Control Technical Staff intern at the Ministry of Marine Affairs and Fisheries (KKP) in Sibolga, after a site internship on a toll road bridge with PT WIKA-ADHI Joint Operation.</p>
+<div class="btns">
+<a class="btn main" href="#projects">See my projects</a>
+<a class="btn" href="https://www.linkedin.com/in/addinkhairisihotang">LinkedIn</a>
+<button class="btn" type="button" data-copy="addinkhairi03@gmail.com">Copy email</button>
+</div>
+</div>
+<div class="frame">
+<span class="tag-note">Open to work</span>
+<div class="sheet">
+<div class="ph"><img src="hero.jpg" alt="Addin Khairi Sihotang at the ITB graduation" width="1050" height="1400"></div>
+<dl class="tb">
+<dt>Education</dt><dd>B.Sc. Civil Engineering, Institut Teknologi Bandung, 2022–2026 (GPA 3.46/4.00)</dd>
+<dt>Current</dt><dd>MagangHub intern, KKP Sibolga, since Nov 2026</dd>
+<dt>Based in</dt><dd>Sibolga, Indonesia</dd>
+<dt>Languages</dt><dd>Indonesian (native), English (intermediate)</dd>
+</dl>
+</div>
+</div>
+</div>
+</header>
+
+<section id="about" class="band"><div class="wrap two">
+<div>
+<h2>About me</h2>
+<p class="lead" style="margin-top:14px">I am a Civil Engineering graduate from Institut Teknologi Bandung with a focus on Construction and Infrastructure Management. I am currently a Construction Control Technical Staff intern at the Ministry of Marine Affairs and Fisheries (KKP) through the MagangHub program, and previously interned on a toll road bridge project with PT WIKA-ADHI Joint Operation.</p>
+<p class="lead">My strengths are in cost estimation (RAB), quantity take-off, construction method analysis, and planning with WBS and S-curves, supported by academic projects in PDM/CPM scheduling and engineering design.</p>
+<div class="tools">
+<h3>Software</h3>
+<ul class="chips">
+<li><button type="button" data-skill="excel" data-label="Microsoft Excel">Microsoft Excel</button></li>
+<li><button type="button" data-skill="autocad" data-label="AutoCAD">AutoCAD</button></li>
+<li><button type="button" data-skill="cubicost" data-label="Cubicost TAS">Cubicost TAS</button></li>
+<li><button type="button" data-skill="cubicost" data-label="Cubicost TRB">Cubicost TRB</button></li>
+<li>QGIS</li><li>HEC-HMS</li></ul>
+<p class="note">Used in academic projects:</p>
+<ul class="chips dim">
+<li><button type="button" data-skill="civil3d" data-label="Civil 3D">Civil 3D</button></li>
+<li><button type="button" data-skill="msproject" data-label="Microsoft Project">Microsoft Project</button></li>
+<li><button type="button" data-skill="etabs" data-label="ETABS">ETABS</button></li>
+<li><button type="button" data-skill="etabs" data-label="SpColumn">SpColumn</button></li></ul>
+</div>
+</div>
+<div class="boq">
+<div class="boq-h"><b>Skills</b><small class="noprint">Click an item to see the projects</small></div>
+<table>
+<thead><tr><th>No.</th><th>Item of work</th><th class="t">Method / tools</th><th style="text-align:right">Status</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td><button type="button" class="item" data-skill="cost" data-label="quantity take-off">Quantity take-off</button></td><td class="t">Manual, Cubicost TAS/TRB</td><td class="s"><span class="st core">Core</span></td></tr>
+<tr><td class="n">2</td><td><button type="button" class="item" data-skill="cost" data-label="cost estimation">Cost estimation (RAB, BoQ, AHSP)</button></td><td class="t">Excel, AHSP</td><td class="s"><span class="st core">Core</span></td></tr>
+<tr><td class="n">3</td><td><button type="button" class="item" data-skill="wbs" data-label="a work breakdown structure">Work breakdown structure and S-curve</button></td><td class="t">Excel</td><td class="s"><span class="st core">Core</span></td></tr>
+<tr><td class="n">4</td><td><button type="button" class="item" data-skill="analysis" data-label="construction method analysis">Construction method analysis</button></td><td class="t">Productivity, cost, duration</td><td class="s"><span class="st core">Core</span></td></tr>
+<tr><td class="n">5</td><td><button type="button" class="item" data-skill="planning" data-label="scheduling">Scheduling (PDM/CPM)</button></td><td class="t">Microsoft Project</td><td class="s"><span class="st acad">Academic</span></td></tr>
+<tr><td class="n">6</td><td><button type="button" class="item" data-skill="design" data-label="structural design">Structural analysis and design</button></td><td class="t">ETABS, SpColumn</td><td class="s"><span class="st acad">Academic</span></td></tr>
+<tr><td class="n">7</td><td><button type="button" class="item" data-skill="road" data-label="road design">Road geometric and pavement design</button></td><td class="t">Civil 3D, Bina Marga</td><td class="s"><span class="st acad">Academic</span></td></tr>
+<tr><td class="n">8</td><td class="t" style="display:table-cell;color:var(--ink);font-size:14.5px;font-weight:500">Construction safety plan (RKK), foundation design, hydrology</td><td class="t">Coursework</td><td class="s"><span class="st acad">Academic</span></td></tr>
+</tbody>
+
+</table>
+</div>
+</div></section>
+
+<section id="journey" class="band soft"><div class="wrap">
+<div class="sec-head"><div><h2>Timeline</h2><p class="lead" style="margin:10px 0 0">Work, teaching and education, from the most recent.</p></div>
+<div class="chap-nav"><button type="button" id="cPrev" aria-label="Previous year">←</button><button type="button" id="cNext" aria-label="Next year">→</button></div></div>
+<div class="chap-wrap"><div class="chaps" id="chaps" tabindex="0" aria-label="Journey by year">
+<article class="chap now"><div class="yr">Now</div><ul>
+<li><time>Nov 2026 – present</time><strong>Construction Control Technical Staff (MagangHub)</strong><small>Ministry of Marine Affairs and Fisheries, Sibolga. Contract and RAB review, MC-0 and progress payment letters, travel budget recaps and meeting minutes for the Kampung Nelayan Merah Putih program.</small></li></ul></article>
+<article class="chap"><div class="yr">2026</div><ul>
+<li><time>Jul 2026</time><strong>Graduated from ITB</strong><small>B.Sc. Civil Engineering, GPA 3.46/4.00.</small></li>
+<li><time>May 2026</time><strong>1st place, Transportation Analysis Competition</strong><small>Civil National Expo, Universitas Tarumanagara.</small></li>
+<li><time>Feb – Nov 2026</time><strong>Logistics Coordinator</strong><small>Lentera Kecil, Bandung.</small></li>
+<li><time>2026 – present</time><strong>Physics tutor (TKA)</strong><small>Deepa Learning Center.</small></li></ul></article>
+<article class="chap"><div class="yr">2025</div><ul>
+<li><time>7 Jul – 15 Aug 2025</time><strong>Civil engineering intern, PT WIKA-ADHI JO</strong><small>Bridge works on the Patimban Access Toll Road, Package 4.</small></li>
+<li><time>Feb – Jul 2025</time><strong>Teaching assistant, two courses</strong><small>SI-2231 Rekayasa Hidrologi and KU1202 Pengantar Rekayasa dan Desain.</small></li></ul></article>
+<article class="chap"><div class="yr">2024</div><ul>
+<li><time>Aug 2024 – Jan 2025</time><strong>Teaching assistant</strong><small>SI-2131 Mekanika Fluida dan Hidraulika.</small></li>
+<li><time>May 2024 – May 2025</time><strong>Sponsorship staff, SIBADES HMS ITB</strong><small>Fundraising for a community bridge in Cupunagara Village.</small></li>
+<li><time>Feb – May 2024</time><strong>Laboratory assistant</strong><small>FI1102 Fisika Dasar IIA.</small></li></ul></article>
+<article class="chap"><div class="yr">2023</div><ul>
+<li><time>Jan 2023 – Jan 2024</time><strong>Private physics tutor</strong><small>Superprof Indonesia and Kharisma Learning Center, junior and senior high school students.</small></li></ul></article>
+<article class="chap"><div class="yr">2022</div><ul>
+<li><time>Jul 2022</time><strong>B.Sc. Civil Engineering begins</strong><small>Institut Teknologi Bandung, later in the Construction and Infrastructure Management group.</small></li></ul></article>
+</div></div>
+</div></section>
+
+<section id="experience" class="band"><div class="wrap">
+<h2>Work experience</h2>
+<article class="job">
+<div>
+<h3>Construction Control Technical Staff<span class="tag">Current</span></h3>
+<p class="when">Ministry of Marine Affairs and Fisheries (KKP), Sibolga · MagangHub internship · Nov 2026 – present</p>
+<ul class="pts">
+<li>Review contract documents and cost estimates (RAB) for the Kampung Nelayan Merah Putih (KNMP) fishing village program in Lampung, Bengkulu, Aceh and Nias.</li>
+<li>Prepare administrative letters for MC-0 and progress payments (termin) involving contractors, supervision consultants and the PPK (Commitment-Making Officer).</li>
+<li>Assist in recapitulating official travel budgets and expense realization, along with their accountability reports.</li>
+<li>Prepare minutes for coordination and MC-0 review meetings.</li>
+</ul>
+</div>
+<dl class="side"><dt>Program</dt><dd>Kampung Nelayan Merah Putih (KNMP)</dd><dt>Work areas</dt><dd>Contract and RAB review, construction administration, travel budget recaps, meeting minutes</dd></dl>
+</article>
+<div class="gal">
+<figure><button class="zoom" data-cap="With fellow MagangHub interns at the office"><img src="kkp-team.jpg" alt="MagangHub interns at the office entrance" loading="lazy"></button><figcaption>With fellow MagangHub interns</figcaption></figure>
+<figure><button class="zoom" data-cap="Online coordination meeting in the office meeting room"><img src="kkp-meeting1.jpg" alt="Online meeting in the office meeting room" loading="lazy"></button><figcaption>Online coordination meeting</figcaption></figure>
+<figure><button class="zoom" data-cap="Online briefing in the office meeting room"><img src="kkp-meeting2.jpg" alt="Online briefing shown on the meeting room screen" loading="lazy"></button><figcaption>Online briefing in the meeting room</figcaption></figure>
+<figure><button class="zoom fit" data-cap="Official travel report, Rokan Hilir, 15–18 Nov 2026"><img src="kkp-travel.jpg" alt="Cover of an official travel report" loading="lazy"></button><figcaption>Official travel report, Rokan Hilir, Nov 2026</figcaption></figure>
+<figure><button class="zoom fit" data-cap="KNMP cost estimate (RAB) under review; figures blurred"><img src="kkp-rab.jpg" alt="KNMP cost estimate document with figures blurred" loading="lazy"></button><figcaption>KNMP RAB under review (figures blurred)</figcaption></figure>
+</div>
+<article class="job">
+<div>
+<h3>Civil Engineering Intern</h3>
+<p class="when">PT WIKA-ADHI Joint Operation · Patimban Access Toll Road, Package 4, Subang · 7 Jul – 15 Aug 2025 (6 weeks)</p>
+<ul class="pts">
+<li>Reviewed method statements, equipment requirements and daily site reports for the bridge works.</li>
+<li>Observed and documented pier and pier head, diaphragm, deck slab and concrete barrier works: reinforcement, formwork, concreting and curing.</li>
+<li>Observed quality tests (concrete slump, cylinder specimens, sand cone density) and assisted with a slump test before casting.</li>
+<li>Supported progress monitoring through field documentation and discussions with site engineers, then presented a technical report to project supervisors and academic advisors.</li>
+</ul>
+</div>
+<dl class="side"><dt>Project</dt><dd>Patimban Access Toll Road, Package 4 (bridge structures)</dd><dt>Works observed</dt><dd>Pier and pier head, diaphragm, deck slab, concrete barrier</dd></dl>
+</article>
+<div class="gal">
+<figure><button class="zoom" data-cap="Last day of the internship, Patimban Package 4, 15 Aug 2025"><img src="wika-gate.jpg" alt="Interns at the Package 4 project gate" loading="lazy"></button><figcaption>Last day of the internship, 15 Aug 2025</figcaption></figure>
+<figure><button class="zoom" data-cap="Package 4 project gate, 14 Jul 2025"><img src="wika-gate2.jpg" alt="Package 4 project gate" loading="lazy"></button><figcaption>Package 4 project gate, 14 Jul 2025</figcaption></figure>
+<figure><button class="zoom" data-cap="Pier column reinforcement and scaffolding, 14 Jul 2025"><img src="wika-pier.jpg" alt="Pier column reinforcement and scaffolding" loading="lazy"></button><figcaption>Pier column reinforcement and scaffolding</figcaption></figure>
+<figure><button class="zoom" data-cap="Concrete pump and crane setup, 15 Jul 2025"><img src="wika-pump.jpg" alt="Concrete pump and crane setup" loading="lazy"></button><figcaption>Concrete pump and crane setup</figcaption></figure>
+<figure><button class="zoom" data-cap="Night-shift sand cone density test, 14 Jul 2025"><img src="wika-sandcone.jpg" alt="Sand cone density test at night" loading="lazy"></button><figcaption>Night-shift sand cone density test</figcaption></figure>
+</div>
+
+
+</div></section>
+
+<section id="projects" class="band paper"><div class="wrap">
+<div class="sec-head"><div><h2>Projects</h2><p class="lead" style="margin:10px 0 0">Selected academic projects.<span class="noprint"> Filter by area:</span></p></div>
+<div class="filters" role="group" aria-label="Filter projects">
+<button type="button" class="on" data-f="all">All</button>
+<button type="button" data-f="cost">Cost and quantity</button>
+<button type="button" data-f="planning">Planning</button>
+<button type="button" data-f="analysis">Construction analysis</button>
+<button type="button" data-f="design">Design</button>
+</div></div>
+<p id="fstate" aria-live="polite"></p>
+<article class="proj" id="p-cost" data-tags="cost wbs excel autocad cubicost">
+<div class="body">
+<div class="kind">Academic project</div>
+<h3>Construction cost estimation</h3>
+<p class="case">Labtek 1B ITB, Jatinangor</p>
+<p>A detailed construction cost estimate built from the drawings: work breakdown structure, manual and BIM-based quantity take-off with Cubicost TAS and TRB, unit price analysis (AHSP), then direct and indirect costs.</p>
+<div class="kpis"><div><strong>Rp135.53 B</strong><span>Total project estimate</span></div><div><strong>7,948 m²</strong><span>Building area</span></div><div><strong>Rp17.05 M</strong><span>Million rupiah per m² of building</span></div><div><strong>22,764 kg</strong><span>Slab rebar, ground floor (BJTD-40)</span></div></div>
+<ul class="flow"><li>Drawings (AutoCAD)</li><li>Quantity take-off</li><li>Unit price analysis</li><li>Cost estimate</li></ul>
+<div class="shots">
+<figure><button class="zoom fit" data-cap="Floor plan used for the take-off (AutoCAD)"><img src="floorplan.jpg" alt="AutoCAD floor plan of Labtek 1B" loading="lazy"></button><figcaption>Floor plan used for the take-off (AutoCAD)</figcaption></figure>
+<figure><button class="zoom fit" data-cap="Rebar quantity summary in Cubicost TRB"><img src="cubicost.jpg" alt="Cubicost TRB rebar quantity table" loading="lazy"></button><figcaption>Rebar quantity summary (Cubicost TRB)</figcaption></figure>
+</div>
+</div>
+<div class="ptb"><div><small>Scope</small>WBS, quantity take-off, AHSP, direct and indirect cost</div><div><small>Tools</small>AutoCAD, Cubicost TAS, Cubicost TRB, Microsoft Excel</div><div><small>Output</small>Final project cost estimate</div><div><small>Sheet</small>Cost estimation</div></div>
+</article>
+
+<article class="proj" id="p-thesis" data-tags="analysis excel">
+<div class="body">
+<div class="kind">Final year project</div>
+<h3>Construction carbon emission analysis</h3>
+<p class="case">Patimban Access Toll Road, Package 4, bridge structure</p>
+<p>A gate-to-gate analysis of CO₂ emissions from the bridge construction stage, comparing the existing method with an alternative on emissions, cost, duration and resource needs. The selected bridge works came to about 446.4 t CO₂, with bored piling as the largest source, so the study tested Continuous Flight Auger (CFA) against the existing rotary drilling.</p>
+<div class="cmp" id="cmp">
+<div class="mtabs" role="group" aria-label="Compare by">
+<button type="button" class="on" data-m="co2">CO₂ emissions</button><button type="button" data-m="dur">Duration</button><button type="button" data-m="prod">Productivity</button>
+</div>
+<h4 id="cmpT">Bored pile CO₂ emissions (t CO₂)</h4>
+<div class="row"><span>Rotary drilling (existing)</span><div class="track"><div class="fill" id="fa" style="width:100%"></div></div><b id="va">348.58 t</b></div>
+<div class="row"><span>CFA (alternative)</span><div class="track"><div class="fill alt" id="fb" style="width:53.27%"></div></div><b id="vb">185.69 t</b></div>
+<p class="delta" id="cmpD">−46.73%: 162.89 t CO₂ less with CFA</p>
+</div>
+<p>CFA drills at about 30 m/hour against 4 m/hour, so diesel equipment runs for fewer hours, and it needs no drilling mud or submersible pump. The method choice should still weigh cost and local equipment availability.</p>
+<div class="shots">
+<figure><button class="zoom" data-cap="Rotary drilling rig (existing method)"><img src="rotary.jpg" alt="Rotary drilling rig" loading="lazy"></button><figcaption>Existing: rotary drilling</figcaption></figure>
+<figure><button class="zoom" data-cap="CFA drilling rig (alternative method)"><img src="cfa.jpg" alt="Continuous flight auger rig" loading="lazy"></button><figcaption>Alternative: continuous flight auger</figcaption></figure>
+<figure><button class="zoom" data-cap="Patimban Access Toll Road bridge works, Package 4"><img src="thesis-site.jpg" alt="Bridge construction site with crane" loading="lazy"></button><figcaption>Bridge works, Package 4</figcaption></figure>
+</div>
+</div>
+<div class="ptb"><div><small>My contribution</small>Method statement analysis, equipment data collection, productivity analysis, emission calculation, method comparison</div><div><small>Method</small>IPCC 2006 emission factors, gate-to-gate (installation)</div><div><small>Data</small>Method statements, WBS, project data</div><div><small>Tools</small>Microsoft Excel</div><div><small>Sheet</small>Final year project</div></div>
+</article>
+
+<article class="proj" id="p-plan" data-tags="planning wbs msproject excel">
+<div class="body">
+<div class="kind">Academic project</div>
+<h3>Project planning and control</h3>
+<p class="case">Green building project, Balikpapan (1,000 m²)</p>
+<p>An integrated planning and control system for a green building: WBS, CPM/PDM schedule in Microsoft Project, resource levelling and cost-based S-curve monitoring. I developed the WBS and, in the owner role of the group exercise, reviewed the schedule, cost estimates and progress and approved schedule changes.</p>
+<div class="kpis"><div><strong>265 days</strong><span>Baseline duration</span></div><div><strong>Rp5.56 B</strong><span>Baseline cost</span></div><div><strong>9 → 2</strong><span>Over-allocated resources after levelling</span></div></div>
+<div class="shots">
+<figure><button class="zoom fit" data-cap="Project schedule in Microsoft Project"><img src="gantt.jpg" alt="Gantt chart in Microsoft Project" loading="lazy"></button><figcaption>Schedule (Microsoft Project)</figcaption></figure>
+<figure><button class="zoom fit" data-cap="Cash flow report and cumulative cost (S-curve)"><img src="cashflow.jpg" alt="Cash flow report chart" loading="lazy"></button><figcaption>Cash flow report (S-curve)</figcaption></figure>
+<figure><button class="zoom fit" data-cap="Resource sheet after levelling"><img src="resource.jpg" alt="Resource sheet after levelling" loading="lazy"></button><figcaption>Resource sheet after levelling</figcaption></figure>
+</div>
+</div>
+<div class="ptb"><div><small>My role</small>Developed the WBS; owner role: reviewed schedule, cost and progress, approved changes</div><div><small>Methods</small>WBS, CPM/PDM, resource levelling, S-curve</div><div><small>Tools</small>Microsoft Project, Microsoft Excel</div><div><small>Sheet</small>Planning and control</div></div>
+</article>
+
+<article class="proj" id="p-method" data-tags="analysis civil3d excel">
+<div class="body">
+<div class="kind">Academic project</div>
+<h3>Construction method analysis</h3>
+<p class="case">Gedung CIBE ITB, educational building</p>
+<p>Earthwork and retaining wall methods compared on productivity, heavy equipment, duration and cost. A Civil 3D surface model gave the cut and fill volumes, and excavated soil is hauled about 15 km to the quarry.</p>
+<div class="kpis"><div><strong class="w">Method B</strong><span>Selected for earthwork: best on productivity, duration and cost</span></div><div><strong class="w">Diaphragm wall</strong><span>Selected for the retaining wall: technical feasibility, productivity and cost</span></div></div>
+<ul class="flow"><li>Trench excavation</li><li>Reinforcement cage lifted by crane</li><li>Concrete cast by pump</li></ul>
+<div class="shots">
+<figure><button class="zoom" data-cap="Perspective view, Gedung CIBE ITB"><img src="cibe.jpg" alt="Perspective rendering of Gedung CIBE ITB" loading="lazy"></button><figcaption>Perspective view</figcaption></figure>
+<figure><button class="zoom" data-cap="3D surface model for cut and fill (Civil 3D)"><img src="surface.jpg" alt="Civil 3D surface model" loading="lazy"></button><figcaption>3D surface model (Civil 3D)</figcaption></figure>
+</div>
+</div>
+<div class="ptb"><div><small>Scope</small>Earthwork and retaining wall construction</div><div><small>Analysis</small>Method selection, equipment and productivity, duration, cost, comparison of alternatives</div><div><small>Tools</small>Civil 3D, Microsoft Excel</div><div><small>Sheet</small>Construction method</div></div>
+</article>
+
+<article class="proj" id="p-road" data-tags="design road civil3d excel">
+<div class="body">
+<div class="kind">Academic project</div>
+<h3>Road geometric and pavement design</h3>
+<p class="case">Road alignment design to Indonesian (Bina Marga) standards</p>
+<p>Horizontal and vertical alignment, typical cross sections, earthwork volumes, mass haul and cut-fill analysis, flexible and rigid pavement design, and road drawings with quantity calculations.</p>
+<div class="kpis"><div><strong>10.91 km</strong><span>Total road length</span></div><div><strong>100 km/h</strong><span>Design speed</span></div><div><strong class="w">Flexible + rigid</strong><span>Pavement design (MDP 2017)</span></div></div>
+<div class="shots">
+<figure><button class="zoom" data-cap="Road alignment plan view (Civil 3D)"><img src="alignment.jpg" alt="Road alignment on topographic contours" loading="lazy"></button><figcaption>Alignment, plan view (Civil 3D)</figcaption></figure>
+<figure><button class="zoom fit" data-cap="Mass haul diagram"><img src="masshaul.jpg" alt="Mass haul diagram" loading="lazy"></button><figcaption>Mass haul diagram</figcaption></figure>
+<figure><button class="zoom fit" data-cap="Typical cross section"><img src="xsection.jpg" alt="Typical road cross section" loading="lazy"></button><figcaption>Typical cross section</figcaption></figure>
+</div>
+</div>
+<div class="ptb"><div><small>Inputs</small>Topography, traffic, design criteria</div><div><small>Outputs</small>Alignment, cross sections, earthwork volumes, pavement structure, drawings and quantities</div><div><small>Tools</small>Civil 3D, Microsoft Excel, Bina Marga standards</div><div><small>Sheet</small>Road design</div></div>
+</article>
+
+<article class="proj" id="p-struct" data-tags="design etabs">
+<div class="body">
+<div class="kind">Academic project</div>
+<h3>Reinforced concrete structural design</h3>
+<p class="case">Multi-storey reinforced concrete frame</p>
+<p>Preliminary design, 3D modelling and analysis for gravity and lateral loads in ETABS, design of beams, columns and slabs to SNI 2847:2019, column checks in SpColumn, and reinforcement detailing.</p>
+<div class="kpis"><div><strong class="w">All frames</strong><span>Passed strength, deflection and drift checks</span></div><div><strong>28</strong><span>Components revised</span></div><div><strong>650 × 350</strong><span>Beam (mm)</span></div><div><strong>600 × 600</strong><span>Column (mm)</span></div></div>
+<div class="shots">
+<figure><button class="zoom fit" data-cap="Structural model in ETABS"><img src="etabs.jpg" alt="ETABS 3D structural model" loading="lazy"></button><figcaption>Structural model (ETABS)</figcaption></figure>
+<figure><button class="zoom fit" data-cap="Column interaction check in SpColumn"><img src="spcolumn.jpg" alt="SpColumn interaction diagram" loading="lazy"></button><figcaption>Column design (SpColumn)</figcaption></figure>
+</div>
+</div>
+<div class="ptb"><div><small>Stages</small>Preliminary design, analysis, reinforcement design, detailing</div><div><small>Code</small>SNI 2847:2019</div><div><small>Tools</small>ETABS, SpColumn</div><div><small>Sheet</small>Structural design</div></div>
+</article>
+
+
+
+<h3 style="margin-top:48px">Other projects</h3>
+<div class="others">
+<figure><button class="zoom fit" data-cap="Steel structure design: ETABS analysis and connections"><img src="steel.jpg" alt="Steel structure model" loading="lazy"></button><h4>Steel structure design</h4><p>ETABS analysis and connection design</p></figure>
+<figure><button class="zoom fit" data-cap="Pile foundation design: axial and lateral analysis"><img src="foundation.jpg" alt="Pile foundation layout" loading="lazy"></button><h4>Foundation design</h4><p>Pile design, axial and lateral analysis</p></figure>
+<figure><button class="zoom fit" data-cap="Cikandang watershed rainfall-runoff model (HEC-HMS)"><img src="hydrology.jpg" alt="Watershed basin model" loading="lazy"></button><h4>Hydrology analysis</h4><p>Cikandang watershed, QGIS and HEC-HMS rainfall-runoff</p></figure>
+<figure><button class="zoom fit" data-cap="Traffic survey and capacity analysis"><img src="traffic.jpg" alt="Speed and density analysis" loading="lazy"></button><h4>Traffic engineering</h4><p>Traffic survey and capacity analysis</p></figure>
+</div>
+
+
+
+<div class="award" id="p-award">
+<div>
+<div class="proj-kind"><span class="pill on" style="font-size:13px;padding:2px 12px">Competition</span></div>
+<h3>1st place, Transportation Analysis Competition</h3>
+<p class="case" style="color:var(--mute);margin:8px 0 12px">Civil National Expo, Universitas Tarumanagara, May 2026</p>
+<p>We analysed the accessibility of a public transport network and its electrification options with QGIS, then tested them with NPV, IRR and BCR.</p>
+<p>From this competition I learned how to combine spatial analysis, user needs and financial analysis in one proposal.</p>
+</div>
+<figure><button class="zoom" data-cap="ITB team at the CNE 2026 final"><img src="cne-team.jpg" alt="ITB team holding the trophy" loading="lazy" style="aspect-ratio:3/4"></button><figcaption>ITB team at the CNE 2026 final</figcaption></figure>
+<figure><button class="zoom" data-cap="Certificate of appreciation, 1st place"><img src="cne-cert.jpg" alt="Certificate for 1st place" loading="lazy"></button><figcaption>Certificate, 1st place</figcaption></figure>
+</div>
+
+
+</div></section>
+
+<section id="teaching" class="band"><div class="wrap two" style="grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)">
+<div>
+<h2>Teaching and organisations</h2>
+<div style="margin-top:18px"><ul class="tl" style="margin-top:18px">
+<li><span class="when">Feb – Jul 2025</span><div>Teaching Assistant, SI-2231 Rekayasa Hidrologi<small>Institut Teknologi Bandung</small></div></li>
+<li><span class="when">Feb – Jul 2025</span><div>Teaching Assistant, KU1202 Pengantar Rekayasa dan Desain<small>Guided multidisciplinary teams (~50 students) through bridge and water-filter prototypes</small></div></li>
+<li><span class="when">Aug 2024 – Jan 2025</span><div>Teaching Assistant, SI-2131 Mekanika Fluida dan Hidraulika<small>Institut Teknologi Bandung</small></div></li>
+<li><span class="when">Feb – May 2024</span><div>Laboratory Assistant, FI1102 Fisika Dasar IIA<small>Institut Teknologi Bandung</small></div></li>
+<li><span class="when">2026 – present</span><div>Physics Tutor (TKA)<small>Deepa Learning Center</small></div></li>
+<li><span class="when">2023 – 2024</span><div>Private Physics Tutor<small>Superprof Indonesia and Kharisma Learning Center, junior and senior high school</small></div></li>
+<li><span class="when">Feb – Nov 2026</span><div>Logistics Coordinator<small>Lentera Kecil, Bandung</small></div></li>
+<li><span class="when">May 2024 – May 2025</span><div>Sponsorship Staff<small>Sipil Bangun Desa (SIBADES), HMS ITB</small></div></li>
+</ul></div>
+</div>
+<div class="shots tshots">
+<figure><button class="zoom" data-cap="With lab students, Institut Teknologi Bandung"><img src="lab-students.jpg" alt="Lab assistant with students" loading="lazy"></button><figcaption>With lab students, ITB</figcaption></figure>
+<figure><button class="zoom fit" data-cap="Laboratory assistant certificate, ITB"><img src="asst-cert.jpg" alt="Laboratory assistant certificate" loading="lazy"></button><figcaption>Laboratory assistant certificate</figcaption></figure>
+</div>
+</div></section>
+
+<section id="certificates" class="band soft"><div class="wrap">
+<h2>Certificates and awards</h2>
+<div class="certs" style="margin-top:20px">
+<figure><button class="zoom" data-cap="Cubicost TAS, 5D BIM Application, Basic Level (Glodon, 2026)"><img src="cert-tas.jpg" alt="Cubicost TAS certificate" loading="lazy"></button><figcaption><b>Cubicost TAS</b>, 5D BIM application, basic level · Glodon, 2026</figcaption></figure>
+<figure><button class="zoom" data-cap="Cubicost TRB, 5D BIM Application, Basic Level (Glodon, 2026)"><img src="cert-trb.jpg" alt="Cubicost TRB certificate" loading="lazy"></button><figcaption><b>Cubicost TRB</b>, 5D BIM application, basic level · Glodon, 2026</figcaption></figure>
+<figure><button class="zoom" data-cap="Microsoft Excel, Intermediate (KarirNex, 2026)"><img src="cert-excel.jpg" alt="Microsoft Excel certificate" loading="lazy"></button><figcaption><b>Microsoft Excel</b>, intermediate · KarirNex, 2026</figcaption></figure>
+<figure><button class="zoom" data-cap="Certificate of appreciation, Leadership Project Volunteer, BAKTI NUSA Leadership Project (GREAT Edunesia and Dompet Dhuafa, Nov 2026)"><img src="cert-baktinusa.jpg" alt="BAKTI NUSA certificate of appreciation" loading="lazy"></button><figcaption><b>Leadership Project Volunteer</b>, certificate of appreciation · BAKTI NUSA, GREAT Edunesia and Dompet Dhuafa, 2026</figcaption></figure>
+</div>
+
+
+<p class="note" style="font-size:15px;margin-top:18px">Also: 1st place, Transportation Analysis Competition, CNE 2026 · Gold medal, Physics Olympiad, Deli Serdang Regency Science Olympiad, 2020 and 2021.</p>
+</div></section>
+
+<section id="contact" class="contact band"><div class="wrap">
+<div>
+<div class="pills"><span class="pill on">Open to work</span></div>
+<h2>Contact</h2>
+<p style="margin-top:12px;max-width:52ch">Open to entry-level roles in construction and infrastructure, especially cost estimation, quantity surveying and project control.</p>
+<dl>
+<dt>Email</dt><dd><a href="mailto:addinkhairi03@gmail.com">addinkhairi03@gmail.com</a><button type="button" class="copy" data-copy="addinkhairi03@gmail.com">Copy</button></dd>
+<dt>Phone</dt><dd>+62 822-4135-6758<button type="button" class="copy" data-copy="+6282241356758">Copy</button></dd>
+<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/addinkhairisihotang">linkedin.com/in/addinkhairisihotang</a></dd>
+<dt>Location</dt><dd>Sibolga, Indonesia</dd>
+</dl>
+</div>
+<div class="ph2"><img src="hiking.jpg" alt="Addin Khairi Sihotang outdoors" loading="lazy"></div>
+</div></section>
+<footer><div class="wrap">© 2026 Addin Khairi Sihotang · Civil Engineering, Institut Teknologi Bandung</div></footer>
+
+<button id="top" type="button" aria-label="Back to top">↑</button>
+<div id="toast" role="status"></div>
+<dialog id="lb" aria-label="Image viewer"><button type="button" id="lbClose" aria-label="Close">×</button><button type="button" class="lbx" id="lbPrev" aria-label="Previous image">←</button><img alt=""><p></p><button type="button" class="lbx" id="lbNext" aria-label="Next image">→</button></dialog>
+
+<script>
+{
+const $=(q,el=document)=>el.querySelector(q);
+const $$=(q,el=document)=>[...el.querySelectorAll(q)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=(v,d)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* toast + copy */
+const toast=$('#toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)};
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.copy);say('Copied: '+b.dataset.copy)}catch(e){say(b.dataset.copy)}
+}));
+
+/* journey chapters: previous / next */
+const chaps=$('#chaps');
+const step=d=>{const c=$('.chap',chaps);const w=c?c.getBoundingClientRect().width+16:320;chaps.scrollBy({left:d*w,behavior:calm?'auto':'smooth'})};
+const upd=()=>{$('#cPrev').disabled=chaps.scrollLeft<4;$('#cNext').disabled=chaps.scrollLeft+chaps.clientWidth>=chaps.scrollWidth-4};
+$('#cPrev').addEventListener('click',()=>step(-1));
+$('#cNext').addEventListener('click',()=>step(1));
+chaps.addEventListener('scroll',upd,{passive:true});
+chaps.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+addEventListener('resize',upd);upd();
+
+/* project filters */
+const projs=$$('.proj');
+const fbtn=$$('.filters button');
+const fstate=$('#fstate');
+const apply=(tag,label)=>{
+  let n=0;
+  projs.forEach(p=>{const ok=tag==='all'||p.dataset.tags.split(' ').includes(tag);p.hidden=!ok;if(ok)n++});
+  fbtn.forEach(b=>b.classList.toggle('on',b.dataset.f===tag));
+  fstate.innerHTML='';
+  if(tag!=='all'){
+    fstate.append('Showing '+n+' of '+projs.length+' projects'+(label?' with '+label:'')+'. ');
+    const r=document.createElement('button');r.type='button';r.textContent='Show all';r.addEventListener('click',()=>apply('all'));fstate.append(r);
+  }
+};
+fbtn.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.f)));
+$$('[data-skill]').forEach(b=>b.addEventListener('click',()=>{apply(b.dataset.skill,b.dataset.label);$('#projects').scrollIntoView({behavior:calm?'auto':'smooth'})}));
+
+/* thesis comparison tabs */
+const C={
+ co2:{t:'Bored pile CO₂ emissions (t CO₂)',a:348.58,b:185.69,u:'t',d:'−46.73%: 162.89 t CO₂ less with CFA',dec:2},
+ dur:{t:'Bored pile duration (hours)',a:9002.86,b:4628.80,u:'h',d:'−48.6%: 4,374.06 hours shorter with CFA',dec:2},
+ prod:{t:'Drilling productivity (m/hour, higher is better)',a:4,b:30,u:'m/h',d:'CFA drills about 7.5 times faster, so diesel equipment runs for fewer hours',dec:0}
+};
+const cmp=$('#cmp');
+if(cmp){
+  const setM=k=>{const c=C[k],mx=Math.max(c.a,c.b);
+    $('#cmpT',cmp).textContent=c.t;
+    $('#fa',cmp).style.width=(c.a/mx*100)+'%';$('#fb',cmp).style.width=(c.b/mx*100)+'%';
+    $('#va',cmp).textContent=fmt(c.a,c.dec)+' '+c.u;$('#vb',cmp).textContent=fmt(c.b,c.dec)+' '+c.u;
+    $('#cmpD',cmp).textContent=c.d;
+    $$('.mtabs button',cmp).forEach(b=>{b.classList.toggle('on',b.dataset.m===k);b.setAttribute('aria-pressed',b.dataset.m===k)})};
+  $$('.mtabs button',cmp).forEach(b=>b.addEventListener('click',()=>setM(b.dataset.m)));
+  setM('co2');
+}
+
+/* lightbox with previous / next */
+const lb=$('#lb'),lim=$('img',lb),lcap=$('p',lb);
+let group=[],gi=0;
+const open=()=>{const b=group[gi],src=$('img',b);lim.src=src.getAttribute('src');lim.alt=src.alt;lcap.textContent=(b.dataset.cap||src.alt)+(group.length>1?'  ·  '+(gi+1)+' / '+group.length:'');};
+$$('.zoom').forEach(b=>b.addEventListener('click',()=>{
+  const scope=b.closest('.gal,.shots,.others,.certs,.award')||document.body;
+  group=$$('.zoom',scope);gi=group.indexOf(b);open();
+  try{lb.showModal()}catch(e){lb.setAttribute('open','')}
+}));
+const mv=d=>{if(!group.length)return;gi=(gi+d+group.length)%group.length;open()};
+$('#lbPrev').addEventListener('click',()=>mv(-1));
+$('#lbNext').addEventListener('click',()=>mv(1));
+$('#lbClose').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')mv(-1);if(e.key==='ArrowRight')mv(1)});
+let sx=null;
+lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)mv(dx<0?1:-1);sx=null});
+
+/* progress bar, scroll-spy, back to top */
+const prog=$('#prog'),top=$('#top');
+const links=$$('nav a.l');
+const secs=links.map(a=>$(a.getAttribute('href')));
+const onScroll=()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(h>0?scrollY/h*100:0)+'%';
+  top.classList.toggle('show',scrollY>700);
+  let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)k=i});
+  links.forEach((a,i)=>a.classList.toggle('on',i===k));
+};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+top.addEventListener('click',()=>scrollTo({top:0,behavior:calm?'auto':'smooth'}));
+}
+</script>
+</body>
+</html>
